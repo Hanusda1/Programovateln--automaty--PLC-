@@ -43,7 +43,7 @@ Programovatelné automaty (PLC)
 
 2. **PLC vs. Embedded PLC a další řídicí jednotky:**
    - Jaký je zásadní rozdíl mezi standardním průmyslovým PLC v krabičce na DIN lištu a tzv. **Embedded PLC**? Co obecně vyjadřuje pojem *embedded* a v jakých dalších typech zařízení se s ním setkáváme?
-     - *Vaše vysvětlení:* `...`
+     - *Vaše vysvětlení:* `Zatímco standardní PLC je samostatná jednotka v krytu do rozvaděče (na DIN lištu), Embedded PLC je vestavný řídicí modul bez krabičky integrovaný přímo dovnitř konkrétního zařízení (podobně jako vestavěná elektronika v pračkách, kotlích nebo automobilech).`
 
    - Doplňte do přehledové tabulky význam zkratek a oblast jejich nasazení:
 
