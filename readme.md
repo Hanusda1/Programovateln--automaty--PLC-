@@ -50,9 +50,9 @@ Programovatelné automaty (PLC)
 | Zkratka      | Co zkratka znamená (anglicky / česky) | Pro jakou oblast řízení se primárně využívá                        | Typický operační / řídicí systém                 |
 | :----------- | :------------------------------------ | :----------------------------------------------------------------- | :----------------------------------------------- |
 | **iPC**      | Industrial PC / Průmyslové PC         | Vizualizace SCADA, řízení rozsáhlých technologických uzlů, SoftPLC | Průmyslový OS (Windows IoT Enterprise, Linux RT) |
-| **NC / CNC** | `...`                                 | `...`                                                              | `...`                                            |
-| **MCU**      | `...`                                 | `...`                                                              | `...` *(bare-metal bez OS nebo RTOS)*            |
-| **SoC**      | System on a chip                      | `...`                                                              | `...`                                            |
+| **NC / CNC** | `Numerical Control / Computer Numerical Control (číslicové řízení)`                                 | `Řízení obráběcích strojů (frézky, soustruhy, lasery, 3D tiskárny)`                                                              | `Specializovaný RTOS / proprietární řídicí systém stroje (např. Sinumerik, Heidenhain)`                                            |
+| **MCU**      | `Microcontroller Unit / Mikrokontrolér`                                 | `Jednoduché vestavné řízení, senzory, akční členy, spotřebiče`                                                              | `Bez OS (bare-metal) nebo jednoduchý RTOS (např. FreeRTOS)` *(bare-metal bez OS nebo RTOS)*            |
+| **SoC**      | System on a chip                      | `Výpočetně náročné vestavné systémy, HMI panely, chytrá zařízení, IoT brány`                                                              | `Embedded Linux, Android, RTOS`                                            |
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
 > - **PLC (Programmable Logic Controller):** Průmyslový mikropočítačový systém určený pro deterministické řízení technologických procesů v reálném čase. Vyznačuje se vysokou odolností proti rušení, modulární koncepcí a cyklickým vykonáváním programu.
@@ -68,7 +68,7 @@ Programovatelné automaty (PLC)
 Proč programátor v prostředí pro PLC (např. Teco Mosaic) nesmí ve standardní programové smyčce použít nekonečný blokující cyklus (nekonečná smyčka/infinite loop, např. `WHILE True DO ...`), se kterým se lze setkat u programování desktopových aplikací na PC a programování MCU? Jaký interní bezpečnostní mechanismus procesoru PLC by v takovém případě zasáhl?
 
 *Vaše odpověď:*
-`...`
+`Nekonečný blokující cyklus by zablokoval cyklický běh PLC (čtení vstupů, program, zápis výstupů i komunikaci), proto by zasáhl časovač Watchdog, který program zastaví a uvede výstupy do bezpečného stavu.`
 
 ---
 
