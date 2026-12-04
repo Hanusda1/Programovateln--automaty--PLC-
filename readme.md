@@ -99,26 +99,28 @@ Prostudujte vnitřní blokové uspořádání programovatelného automatu na ní
 	Obr. převzatý z: TECO A.S. *PROGRAMOVATELNÉ AUTOMATY TECOMAT FOXTROT 2*. Kolín: Teco a.s., 2026. Dostupné také z: https://wiki.tecomat.cz/
 	
    - Popište 3 základní fáze jednoho pracovního cyklu PLC (**Scan Cycle**):
-     - *Fáze 1 (Čtení vstupů):* `...` *(načtení stavu svorek do Procesního obrazu vstupů – PII)*
-     - *Fáze 2 (Vykonání programu):* `...` *(výpočet logických a matematických operací)*
-     - *Fáze 3 (Zápis výstupů):* `...` *(přenesení Procesního obrazu výstupů – PIQ na fyzické svorky)*
+     - *Fáze 1 (Čtení vstupů):* `Načte aktuální stav fyzických vstupních svorek do procesního obrazu vstupů (PII) v paměti.` *(načtení stavu svorek do Procesního obrazu vstupů – PII)*
+     - *Fáze 2 (Vykonání programu):* `Vyhodnotí uživatelský program podle uloženého PII a interních proměnných a zapíše výsledky do procesního obrazu výstupů (PIQ).` *(výpočet logických a matematických operací)*
+     - *Fáze 3 (Zápis výstupů):* `Překopíruje hodnoty z PIQ na fyzické výstupní svorky/moduly.` *(přenesení Procesního obrazu výstupů – PIQ na fyzické svorky)*
    - Proč procesor PLC nečte fyzické svorky průběžně během výpočtu programu na každém řádku kódu, ale pracuje výhradně s procesním obrazem?
-     - *Vysvětlení:* `...`
+     - *Vysvětlení:* `Konzistence dat: Všechny instrukce jednoho cyklu čtou stejný snímek vstupů, i když se signál během výpočtu změní.
+
+;Rychlost, determinismus a stabilita: Paměť je rychlejší než sběrnice/I/O, výstupy se aktualizují najednou na konci cyklu a omezují se rušivé přechodové stavy.`
 
 3. **Napájení, signály a elektrická odolnost:**
    - Jaké je jmenovité napájecí napětí centrálních jednotek a rozšiřujících modulů systému Tecomat Foxtrot?
      - Označte správné možnosti: 
-	     `[ ] DC`
+	     `[X] DC`
 	     `[ ] AC`
 	     `[ ] 5 V`
-		 `[ ] 12 V`
+		 `[X] 12 V`
 		 `[ ] 24 V`
 		 `[ ] 48 V` 
 		 `[ ] 230 V`
    - Jaký je princip fungování a hlavní výhoda **galvanického oddělení** vstupních obvodů (pomocí optočlenů) u průmyslového PLC?
-     - *Odpověď:* `...`
+     - *Odpověď:* `Signál se mezi vnějším vstupním obvodem a vnitřní elektronikou PLC přenáší opticky (LED dioda a fototranzistor/fotodioda) bez přímého elektrického spojení zemí a vodičů.`
    - Proč musí být paralelně k cívce stejnosměrného elektromagnetického ventilu nebo stykače spínaného polovodičovým tranzistorovým výstupem PLC zapojena ochranná zhášecí dioda (tzv. flyback dioda/freewheeling diode)?
-     - *Vysvětlení:* `...`
+     - *Vysvětlení:* `Chrání PLC před přepětím, zemními smyčkami a rušením z průmyslového prostředí.`
 
 4. **Komunikační rozhraní a systémové sběrnice Teco:**
    - Doplňte do tabulky parametry sběrnic používaných u systému Tecomat Foxtrot (využijte [wiki.tecomat.cz](https://wiki.tecomat.cz/)):
@@ -126,8 +128,8 @@ Prostudujte vnitřní blokové uspořádání programovatelného automatu na ní
 | Název sběrnice                         | Typická fyzická vrstva / kabeláž                        | K čemu sběrnice slouží                                | Maximální dosah / zakončení (terminace)                      |
 | :------------------------------------- | :------------------------------------------------------ | :---------------------------------------------------- | :----------------------------------------------------------- |
 | **TCL2** *(Teco Communication Line 2)* | RS-485, stíněný kroucený pár (např. kabel SYKFY, PCEHY) | Připojení rychlých periferních modulů na DIN lištu    | Až stovek metrů; na obou koncích zakončovací odpor cca 120 Ω |
-| **CIB** *(Common Installation Bus)*    | `...`                                                   | `...`                                                 | `...`                                                        |
-| **Ethernet (ETH)**                     | 100Base-TX, konektor RJ45 (kabel UTP/STP Cat 5e/6)      | `...` *(programování Mosaic, Web server, Modbus TCP)* | Max. 100 m na segment                                        |
+| **CIB** *(Common Installation Bus)*    | `Dvouvodičové vedení (typicky kroucený pár, často bez nutnosti polarity / nepolarizované dle typu)`                                                   | `Připojení vzdálených instalačních/pokojových/I/O modulů a snímačů (typicky domovní a budovová automatizace)`                                                 | `Až stovky metrů (dle rychlosti, topologie a kabelu); zakončovací členy/terminace dle konkrétního modulu a dokumentace`                                                        |
+| **Ethernet (ETH)**                     | 100Base-TX, konektor RJ45 (kabel UTP/STP Cat 5e/6)      | `Programování v Mosaic, web server, komunikace s nadřízenými systémy a protokoly (např. Modbus TCP)` *(programování Mosaic, Web server, Modbus TCP)* | Max. 100 m na segment                                        |
 
 > :key: **Vysvětlení pojmů a odborné zdroje:**
 > - **Procesní obraz (Process Image):** Paměťová oblast v RAM kontroléru, která uchovává snímek stavu všech fyzických vstupů pořízený na počátku cyklu a připravený stav výstupů pro zápis na konci cyklu. Zajišťuje časovou konzistenci dat během zpracování algoritmu.
