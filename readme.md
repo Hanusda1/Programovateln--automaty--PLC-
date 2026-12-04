@@ -83,14 +83,14 @@ Prostudujte vnitřní blokové uspořádání programovatelného automatu na ní
 1. **Vnitřní uspořádání a paměťové oblasti PLC:**
    - Podle výše uvedeného blokového schématu a technické dokumentace PLC Teco doplňte funkci jednotlivých paměťových bloků v procesorové jednotce:
      - **Flash paměť (uživatelský program):** 
-       - Je volatilní (energeticky závislá)? `[Ano / Ne]`
-       - Co přesně se do ní nahrává z prostředí Mosaic: `...`
+       - Je volatilní (energeticky závislá)? `Ne, protože je energeticky nezávislá – uchová data i po odpojení napájení`
+       - Co přesně se do ní nahrává z prostředí Mosaic: `Zkompilovaný uživatelský program, konfigurační parametry PLC a periferií (případně texty, komentáře či projektové soubory dle nastavení překladu).`
      - **Datová paměť RAM:** 
-       - Je volatilní? `[Ano / Ne]`
-       - K čemu slouží během cyklu PLC: `...`
+       - Je volatilní? `Ano (při ztrátě napájení se bez zálohování vymaže).`
+       - K čemu slouží během cyklu PLC: `Pro rychlé čtení a zápis aktuálních proměnných, stavů, procesního obrazu vstupů/výstupů, čítačů, časovačů a pracovních/pomocných dat při vykonávání programu.`
      - **Remanentní paměť (Retain / zálohovaná RAM):** 
-       - Jakým způsobem je zálohována při výpadku napájení v modulech Tecomat Foxtrot (akumulátor / superkondenzátor / paměť FRAM): `...`
-       - Uveďte typický příklad proměnné, která musí být uložena v remanentní paměti: `...`
+       - Jakým způsobem je zálohována při výpadku napájení v modulech Tecomat Foxtrot (akumulátor / superkondenzátor / paměť FRAM): `U běžných řad/modulů Foxtrot se používá superkondenzátor (případně paměť FRAM, která je energeticky nezávislá sama o sobě; akumulátor/baterie se u běžných modulů Foxtrot zpravidla nepoužívá).`
+       - Uveďte typický příklad proměnné, která musí být uložena v remanentní paměti: `Počítadlo provozních hodin nebo celkového počtu vyrobených kusů, nastavené technologické hodnoty/receptury (např. žádaná teplota) či stavové příznaky, které nesmí být ztraceny při výpadku napájení.`
 
 2. **Cyklický princip činnosti PLC a procesní obraz:**
 	
