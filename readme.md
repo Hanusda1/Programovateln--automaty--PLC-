@@ -181,31 +181,31 @@ Jste v roli projektanta automatizačních systémů. Zákazník požaduje navrhn
 
 | Pozice | Typ modulu / komponenta                     | Přesné typové označení Teco           | Objednací číslo (Part No.) | Pokryté vstupy a výstupy (DI / DO / AI / PWM / relé) |
 | :----- | :------------------------------------------ | :------------------------------------ | :------------------------- | :--------------------------------------------------- |
-| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | `...` *(např. PS2-60/27)*             | `...`                      | Napájení centrály a senzorů 24 V DC                  |
-| **2**  | Centrální jednotka (CPU)                    | `...` *(např. CP-2007 nebo CP-2005)*  | `...`                      | `...`                                                |
-| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | `...` *(např. IB-1301)*               | `...`                      | `...`                                                |
-| **4**  | Rozšiřující modul 2 (sběrnice TCL2)         | `...` *(např. OS-1401)*               | `...`                      | `...`                                                |
-| **5**  | Případný další submodul / zakončení         | `...` *(např. zakončovací člen TCL2)* | `...`                      | `...`                                                |
+| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | `PS2-60/27` *(např. PS2-60/27)*             | `TXN 070 40`                      | Napájení centrály a senzorů 24 V DC                  |
+| **2**  | Centrální jednotka (CPU)                    | `CP-2007` *(např. CP-2007 nebo CP-2005)*  | `TXN 120 07.11NDNN`                      | `Část DI/AI (dle konfigurace univerzálních vstupů), reléové výstupy, PWM/AO, sběrnice TCL2 + CIB`                                                |
+| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | `IB-1301` *(např. IB-1301)*               | `TXN 113 01`                      | `Doplnění binárních vstupů (DI 24 V DC)`                                                |
+| **4**  | Rozšiřující modul 2 (sběrnice TCL2)         | `OS-1401` *(např. OS-1401)*               | `TXN 114 01`                      | `Doplnění polovodičových výstupů / rychlých PWM výstupů (24 V DC)`                                                |
+| **5**  | Případný další submodul / zakončení         | `Zakončovací člen TCL2 / další I/O modul` | `TXN 102 90`                      | `Ukončení sběrnice TCL2, případně doplnění zbylých AI/DO/relé dle bilance`                                                |
 
 2. **Vyhodnocení I/O bilance a projektové rezervy:**
    - Doplňte počty a vypočítejte výslednou rezervu pro budoucí rozšíření linky:
 
 | Typ signálu | Požadavek linky | Celková kapacita navržené sestavy Teco | Rezerva (počet volných svorek) | Výsledná rezerva v % |
 | :--- | :--- | :--- | :--- | :--- |
-| **Digitální vstupy (DI)** | 23 | `...` | `...` | `... %` |
-| **Analogové vstupy (AI: 4–20mA, PT)**| 7 | `...` | `...` | `... %` |
-| **Tranzistorové výstupy (DO tranzistor + PWM)** | 6 (4 PWM + 2 DO)| `...` | `...` | `... %` |
-| **Reléové výstupy (DO relé 230 V)**| 3 | `...` | `...` | `... %` |
+| **Digitální vstupy (DI)** | 23 | `31 (7 z CPU + 24 z 2× IB-1301)` | `8` | `25,8 % (z kapacity) / 34,8 % (navíc k požadavku) %` |
+| **Analogové vstupy (AI: 4–20mA, PT)**| 7 | `9 (7 použitých + 2 volné z CPU)` | `2` | `22,2 % (z kapacity) / 28,6 % (navíc k požadavku)` |
+| **Tranzistorové výstupy (DO tranzistor + PWM)** | 6 (4 PWM + 2 DO)| `14 (12 z OS-1401 + 2 PWM z CPU)` | `8` | `57,1 % (z kapacity) / 133,3 % (navíc k požadavku) %` |
+| **Reléové výstupy (DO relé 230 V)**| 3 | `11 (CP-2007)` | `8` | `72,7 % (z kapacity) / 266,7 % (navíc k požadavku) %` |
 
 3. **Proudová bilance a dimenzování napájecího zdroje 24 V DC:**
    - Vypočtěte proudovou spotřebu sestavy na hladině 24 V DC:
-     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco): `...` W / 24 V = `...` A
-     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): `...` A
-     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: `...` A
-     - **Celkový špičkový proud:** `...` A
+     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco): `16` W / 24 V = `0,67 A` A
+     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): `0,23` A
+     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: `1,54` A
+     - **Celkový špičkový proud:** `2,54` A
      - Jaký napájecí zdroj 24 V DC z nabídky Teco / Mean Well zvolíte (včetně doporučené rezervy 25 %)?
-       - *Zvolený zdroj a jmenovitý proud:* `...`
-    - Navrhněte alternativu tohoto zdroje od jiného výrobce: `...`
+       - *Zvolený zdroj a jmenovitý proud:* `Teco DR-100-24 (24 V DC / 4,2 A)`
+    - Navrhněte alternativu tohoto zdroje od jiného výrobce: `Mean Well HDR-100-24 (24 V DC / 4,2 A)`
 
 > **Kritéria hodnocení úlohy 3 (bodování na známky):**
 > - :bangbang: **Správnost technického výběru a kompatibilita systému Teco (40 %):** Všechny zvolené moduly existují v portfoliu Teco a.s., jsou vzájemně kompatibilní (sběrnice TCL2/CIB) a plně pokrývají zadané signály včetně specifických požadavků (odporové měření PT100/Pt1000, 4–20 mA a rychlé výstupy PWM).
