@@ -229,7 +229,7 @@ Jste v roli projektanta automatizačních systémů. Zákazník požaduje navrhn
 Jaký je princip zapojení odporového snímače teploty (např. Pt1000) a proč je pro přesné měření na velké vzdálenosti vhodnější použít snímač Pt1000 než Pt100, pokud máme k dispozici pouze standardní 2vodičové vedení?
 
 *Vaše odpověď:*
-`...`
+`PLC měří úbytek napětí na čidle napájeném konstantním proudem a převádí jeho odpor na teplotu, přičemž Pt1000 je na dlouhé 2vodičové vedení vhodnější než Pt100, protože má 10× vyšší odpor i teplotní citlivost ($\approx 3,85\ \Omega/^\circ\text{C}$ oproti $0,385\ \Omega/^\circ\text{C}$), takže stejný odpor přívodních vodičů způsobí 10× menší chybu měření.`
 
 ---
 
